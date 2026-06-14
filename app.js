@@ -1,4 +1,4 @@
-const imageUpload = document.getElementById("imageUpload");
+﻿const imageUpload = document.getElementById("imageUpload");
 const fileName = document.getElementById("fileName");
 const beadSize = document.getElementById("beadSize");
 const beadSizeButtons = document.querySelectorAll("[data-bead-size]");
@@ -653,20 +653,28 @@ function buildExportCanvas() {
   state.lastPattern.paletteEntries.forEach((entry, index) => {
     const itemX = legendPanelX + 18;
     const itemY = legendStartY + index * layout.legendItemHeight;
+    const swatchSize = 18;
+    const swatchX = itemX;
+    const swatchY = itemY + (layout.legendItemHeight - swatchSize) / 2;
+    const codeX = itemX + swatchSize + 10;
+    const countRightX = itemX + layout.legendAreaWidth - 18;
+    const textBaselineY = itemY + layout.legendItemHeight / 2 + 1;
 
     exportContext.fillStyle = entry.hex;
-    exportContext.fillRect(itemX, itemY, 18, 18);
+    exportContext.fillRect(swatchX, swatchY, swatchSize, swatchSize);
     exportContext.strokeStyle = "rgba(0, 0, 0, 0.45)";
     exportContext.lineWidth = 1;
-    exportContext.strokeRect(itemX, itemY, 18, 18);
+    exportContext.strokeRect(swatchX, swatchY, swatchSize, swatchSize);
 
-    exportContext.textBaseline = "alphabetic";
+    exportContext.textBaseline = "middle";
     exportContext.textAlign = "left";
     exportContext.fillStyle = "#101820";
     exportContext.font = `700 15px ${layout.codeFontFamily}`;
-    exportContext.fillText(entry.code, itemX + 28, itemY + 9);
+    exportContext.fillText(entry.code, codeX, textBaselineY);
+
+    exportContext.textAlign = "right";
     exportContext.font = `700 13px ${layout.codeFontFamily}`;
-    exportContext.fillText(`${entry.count} ${t("beadUnit")}`, itemX + 28, itemY + 24);
+    exportContext.fillText(`${entry.count} ${t("beadUnit")}`, countRightX, textBaselineY);
   });
 
   exportContext.textBaseline = "alphabetic";
