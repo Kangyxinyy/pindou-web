@@ -1323,8 +1323,8 @@ canvas {
 }
 
 :root {
-  --palette-column-width: 340px;
-  --palette-panel-height: 620px;
+  --palette-column-width: 260px;
+  --palette-panel-height: 440px;
 }
 
 .preview-panel {
@@ -1347,6 +1347,7 @@ canvas {
 .canvas-stage {
   grid-area: canvas;
   min-width: 0;
+  align-self: stretch;
 }
 
 .palette-panel {
@@ -1354,10 +1355,14 @@ canvas {
   min-width: 0;
   max-height: var(--palette-panel-height);
   overflow-y: auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
 }
 
 .palette-list {
-  max-height: calc(var(--palette-panel-height) - 72px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 4px;
 }

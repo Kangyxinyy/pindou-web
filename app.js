@@ -20,6 +20,34 @@ const beadSizeStat = document.getElementById("beadSizeStat");
 const beadStyleStat = document.getElementById("beadStyleStat");
 const colorCountStat = document.getElementById("colorCountStat");
 const paletteList = document.getElementById("paletteList");
+const canvasStage = document.querySelector(".canvas-stage");
+const palettePanel = document.querySelector(".palette-panel");
+
+function syncPalettePanelHeight() {
+  if (!canvasStage || !palettePanel || !paletteList) {
+    return;
+  }
+
+  const canvasHeight = canvasStage.getBoundingClientRect().height;
+  if (!canvasHeight) {
+    return;
+  }
+
+  palettePanel.style.height = `${canvasHeight}px`;
+  palettePanel.style.maxHeight = `${canvasHeight}px`;
+  paletteList.style.maxHeight = "";
+}
+
+if ("ResizeObserver" in window && canvasStage) {
+  const paletteResizeObserver = new ResizeObserver(syncPalettePanelHeight);
+  paletteResizeObserver.observe(canvasStage);
+}
+
+window.addEventListener("resize", syncPalettePanelHeight);
+if (document.fonts) {
+  document.fonts.ready.then(syncPalettePanelHeight);
+}
+syncPalettePanelHeight();
 
 const canvasContext = designCanvas.getContext("2d");
 const EXPORT_LAYOUT_FACTORY = typeof createExportLayout === "function" ? createExportLayout : null;
