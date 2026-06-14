@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&#x62FC;&#x8C46;&#x8BBE;&#x8BA1;&#x751F;&#x6210;&#x5668;</title>
+    <script src="./export-layout.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">&#x8DF3;&#x5230;&#x9884;&#x89C8;&#x533A;</a>
+    <noscript>
+      <div class="noscript-message">&#x8BF7;&#x542F;&#x7528; JavaScript &#x540E;&#x518D;&#x4F7F;&#x7528;&#x672C;&#x7F51;&#x9875;&#x3002;</div>
+    </noscript>
+    <div class="app-shell">
+      <aside class="control-panel" aria-label="&#x751F;&#x6210;&#x8BBE;&#x7F6E;">
+        <div class="panel-header">
+          <p class="panel-kicker">MARD 291</p>
+          <h1>&#x62FC;&#x8C46;&#x8BBE;&#x8BA1;&#x751F;&#x6210;&#x5668;</h1>
+          <p class="panel-copy">
+            &#x4E0A;&#x4F20;&#x7167;&#x7247;&#x540E;&#xFF0C;&#x6309;&#x9009;&#x5B9A;&#x7684;&#x8C46;&#x5B50;&#x5C3A;&#x5BF8;&#x3001;&#x62FC;&#x8C46;&#x6837;&#x5F0F;&#x4E0E;&#x5BBD;&#x5EA6;&#x751F;&#x6210;&#x62FC;&#x8C46;&#x56FE;&#x3002;
+          </p>
+        </div>
+
+        <section class="panel-card upload-card" aria-labelledby="uploadTitle">
+          <h2 id="uploadTitle" class="settings-title">&#x7167;&#x7247;</h2>
+          <label class="upload-dropzone" for="imageUpload">
+            <input id="imageUpload" type="file" accept="image/*" aria-describedby="uploadHint fileName" />
+            <span class="upload-title">&#x70B9;&#x51FB;&#x6216;&#x62D6;&#x62FD;&#x4E0A;&#x4F20;</span>
+            <span class="upload-hint">
+              &#x5EFA;&#x8BAE;&#x4E0A;&#x4F20;&#x4E3B;&#x4F53;&#x6E05;&#x6670;&#x7684;&#x6B63;&#x9762;&#x7167;&#x7247;
+            </span>
+          </label>
+          <p id="fileName" class="file-name" aria-live="polite">&#x672A;&#x9009;&#x62E9;&#x56FE;&#x7247;</p>
+        </section>
+
+        <section class="panel-card controls-card settings-card" aria-labelledby="settingsTitle">
+          <h2 id="settingsTitle" class="settings-title">&#x8BBE;&#x7F6E;</h2>
+
+          <div class="field-group compact-group width-group">
+            <div class="field-head">
+              <label class="field-label" for="beadWidth">&#x5BBD;&#x5EA6;</label>
+              <output id="beadWidthValue" for="beadWidth" aria-live="polite">60 &#x9897;</output>
+            </div>
+            <div class="width-stepper" aria-label="&#x5BBD;&#x5EA6;&#x8C03;&#x6574;">
+              <button id="decreaseWidthBtn" class="step-btn" type="button" aria-label="&#x51CF;&#x5C11;&#x5BBD;&#x5EA6;">-</button>
+              <input id="beadWidth" class="width-slider" type="range" min="10" max="200" step="1" value="60" aria-describedby="widthRange beadWidthDisplay" />
+              <span id="beadWidthDisplay" class="sr-only" aria-live="polite">60</span>
+              <button id="increaseWidthBtn" class="step-btn" type="button" aria-label="&#x589E;&#x52A0;&#x5BBD;&#x5EA6;">+</button>
+            </div>
+            <div id="widthRange" class="range-row">
+              <span>10 &#x9897;</span>
+              <span>200 &#x9897;</span>
+            </div>
+          </div>
+
+          <div class="field-group compact-group">
+            <label class="field-label" for="beadSize">&#x7F51;&#x683C;&#x5927;&#x5C0F;</label>
+            <select id="beadSize" class="sr-only">
+              <option value="5mm">5mm &#x6807;&#x51C6;&#x8C46;</option>
+              <option value="2.6mm">2.6mm &#x8FF7;&#x4F60;&#x8C46;</option>
+              <option value="10mm">10mm &#x5927;&#x8C46;</option>
+            </select>
+            <div class="bead-size-toggle" role="group" aria-label="&#x7F51;&#x683C;&#x5927;&#x5C0F;">
+              <button class="bead-size-option active" type="button" data-bead-size="5mm" aria-pressed="true">5MM</button>
+              <button class="bead-size-option" type="button" data-bead-size="2.6mm" aria-pressed="false">2.6MM</button>
+              <button class="bead-size-option" type="button" data-bead-size="10mm" aria-pressed="false">10MM</button>
+            </div>
+          </div>
+
+          <div class="field-group compact-group">
+            <span id="styleLabel" class="field-label">&#x62FC;&#x8C46;&#x6837;&#x5F0F;</span>
+            <div class="style-toggle" role="radiogroup" aria-labelledby="styleLabel">
+              <input id="styleRound" name="beadStyle" type="radio" value="round" checked />
+              <label for="styleRound">&#x7F51;&#x683C;&#x5706;&#x73E0;</label>
+
+              <input id="styleSquare" name="beadStyle" type="radio" value="square" />
+              <label for="styleSquare">&#x7F51;&#x683C;&#x65B9;&#x73E0;</label>
+
+              <input id="styleRing" name="beadStyle" type="radio" value="ring" />
+              <label for="styleRing">&#x7F51;&#x683C;&#x5706;&#x4E2D;&#x7A7A;&#x73E0;</label>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="generateBtn" type="button">&#x751F;&#x6210;&#x62FC;&#x8C46;&#x56FE;</button>
+            <button id="downloadBtn" type="button" disabled>&#x5BFC;&#x51FA; PNG</button>
+          </div>
+        </section>
+
+        <section class="panel-card tips-card">
+          <h2>&#x751F;&#x6210;&#x8BF4;&#x660E;</h2>
+          <ul>
+            <li>&#x989C;&#x8272;&#x76F4;&#x63A5;&#x6620;&#x5C04;&#x5230; MARD 291 &#x8272;&#x5361;&#x3002;</li>
+            <li>&#x5BBD;&#x5EA6;&#x6309;&#x5355;&#x8FB9;&#x9897;&#x6570;&#x8BA1;&#x7B97;&#xFF0C;&#x5F53;&#x524D;&#x56FE;&#x7A3F;&#x4FDD;&#x6301;&#x6B63;&#x65B9;&#x5F62;&#x88C1;&#x5207;&#x3002;</li>
+            <li>&#x5C06;&#x5149;&#x6807;&#x79FB;&#x5230;&#x53F3;&#x4FA7;&#x8272;&#x5757;&#x4E0A;&#x53EF;&#x4EE5;&#x67E5;&#x770B; MARD &#x8272;&#x53F7;&#x3002;</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="preview-panel" id="mainContent">
+        <div class="preview-header">
+          <div>
+            <p class="preview-kicker">Preview</p>
+            <h2 id="designTitle">&#x7B49;&#x5F85;&#x4E0A;&#x4F20;&#x56FE;&#x7247;</h2>
+          </div>
+          <div class="design-meta" id="designMeta" aria-live="polite">
+            &#x672A;&#x751F;&#x6210;
+          </div>
+        </div>
+
+        <div class="stats-grid four-col">
+          <article>
+            <span id="gridSizeStat">-</span>
+            <p>&#x56FE;&#x7A3F;&#x5C3A;&#x5BF8;</p>
+          </article>
+          <article>
+            <span id="beadSizeStat">-</span>
+            <p>&#x8C46;&#x5B50;&#x7C7B;&#x578B;</p>
+          </article>
+          <article>
+            <span id="beadStyleStat">-</span>
+            <p>&#x62FC;&#x8C46;&#x6837;&#x5F0F;</p>
+          </article>
+          <article>
+            <span id="colorCountStat">-</span>
+            <p>&#x4F7F;&#x7528;&#x8272;&#x53F7;</p>
+          </article>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="designCanvas" width="1200" height="1200" tabindex="0" role="img" aria-label="&#x7B49;&#x5F85;&#x4E0A;&#x4F20;&#x56FE;&#x7247;" aria-describedby="canvasHelp"></canvas>
+          <p id="canvasHelp" class="sr-only">&#x751F;&#x6210;&#x540E;&#x53EF;&#x7528;&#x9F20;&#x6807;&#x3001;&#x89E6;&#x63A7;&#x6216;&#x65B9;&#x5411;&#x952E;&#x67E5;&#x770B;&#x8272;&#x53F7;&#x3002;</p>
+          <p id="canvasStatus" class="sr-only" aria-live="polite"></p>
+          <div id="canvasTooltip" class="canvas-tooltip" hidden aria-hidden="true"></div>
+        </div>
+
+        <section class="palette-panel" aria-labelledby="paletteTitle">
+          <div class="palette-header">
+            <h3 id="paletteTitle">&#x989C;&#x8272;&#x7EDF;&#x8BA1;</h3>
+            <p>&#x56FA;&#x5B9A;&#x4F7F;&#x7528; MARD 291 &#x8272;&#x5361;</p>
+          </div>
+          <div id="paletteList" class="palette-list empty-state" aria-live="polite">
+            &#x751F;&#x6210;&#x540E;&#x5728;&#x8FD9;&#x91CC;&#x663E;&#x793A; MARD &#x8272;&#x53F7;&#x4E0E;&#x9897;&#x6570;&#x3002;
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
